@@ -230,6 +230,7 @@ pascal OSErr HOpenRF(INTEGER vref, LONGINT dirid, ConstStringPtr name,
     pb.fileParam.ioVRefNum = vref;
     pb.fileParam.ioDirID = dirid;
     pb.fileParam.ioNamePtr = (StringPtr)name;
+    pb.fileParam.ioFVersNum = 0;
     pb.ioParam.ioPermssn = perm;
     OSErr err = PBHOpenRFSync(&pb);
     *refp = pb.ioParam.ioRefNum;
@@ -242,6 +243,7 @@ pascal OSErr HOpen(INTEGER vref, LONGINT dirid, ConstStringPtr name,
     pb.fileParam.ioVRefNum = vref;
     pb.fileParam.ioDirID = dirid;
     pb.fileParam.ioNamePtr = (StringPtr)name;
+    pb.fileParam.ioFVersNum = 0;
     pb.ioParam.ioPermssn = perm;
     OSErr err = PBHOpenSync(&pb);
     *refp = pb.ioParam.ioRefNum;
@@ -255,6 +257,7 @@ pascal OSErr HOpenDF(INTEGER vref, LONGINT dirid, ConstStringPtr name,
     pb.fileParam.ioVRefNum = vref;
     pb.fileParam.ioDirID = dirid;
     pb.fileParam.ioNamePtr = (StringPtr)name;
+    pb.fileParam.ioFVersNum = 0;
     pb.ioParam.ioPermssn = perm;
     OSErr err = PBHOpenDFSync(&pb);
     *refp = pb.ioParam.ioRefNum;
